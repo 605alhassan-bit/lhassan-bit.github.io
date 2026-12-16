@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAWABI — Private Edition 001</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel & Playfair Display for Luxury English, Amiri & Cairo for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#08090D',
+                        navydeep: '#0E111A',
+                        champagne: '#C5A880',
+                        champagnelight: '#E2C9A3',
+                        offwhite: '#F3F1ED',
+                        mutedtext: '#8E93A2'
+                    },
+                    fontFamily: {
+                        serifEn: ['"Cinzel"', '"Playfair Display"', 'serif'],
+                        sansEn: ['"Playfair Display"', 'serif'],
+                        serifAr: ['"Amiri"', 'serif'],
+                        sansAr: ['"Cairo"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* الخلفية الليلية الكحلية الداكنة مع تدرج الإضاءة والنقاط الذهبية الدقيقة */
+        body {
+            background-color: #08090D;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(24, 28, 44, 0.78) 0%, rgba(8, 9, 13, 0.98) 76%),
+                radial-gradient(rgba(197, 168, 128, 0.16) 1px, transparent 1px);
+            background-size: 100% 100%, 44px 44px;
+            background-attachment: fixed;
+            color: #F3F1ED;
+            overflow-x: hidden;
+        }
+
+        /* الخط الذهبي الفاصل المتدرج من الأطراف */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(197, 168, 128, 0) 0%, rgba(197, 168, 128, 0.8) 50%, rgba(197, 168, 128, 0) 100%);
+            box-shadow: 0 0 12px rgba(197, 168, 128, 0.35);
+        }
+
+        /* تأثيرات الأزرار والمربعات المستطيلة */
+        .luxury-box {
+            border: 1px solid rgba(243, 241, 237, 0.28);
+            background: rgba(14, 17, 26, 0.5);
+            backdrop-filter: blur(8px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .luxury-box:hover, .luxury-box.active-nick {
+            border-color: #C5A880;
+            background: rgba(197, 168, 128, 0.1);
+            box-shadow: 0 0 24px rgba(197, 168, 128, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* بطاقات الذكريات الزجاجية الداكنة */
+        .memory-card {
+            background: linear-gradient(180deg, rgba(17, 20, 30, 0.78) 0%, rgba(10, 12, 18, 0.92) 100%);
+            border: 1px solid rgba(197, 168, 128, 0.24);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            transition: transform 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+        }
+
+        .memory-card:hover {
+            border-color: rgba(197, 168, 128, 0.55);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(197, 168, 128, 0.1);
+        }
+
+        /* إطار لقطات المحادثة المطابق للصور المرفوعة */
+        .chat-replica-frame {
+            background: radial-gradient(circle at 30% 20%, rgba(36, 38, 44, 0.65) 0%, rgba(16, 17, 20, 0.96) 100%);
+            border: 1px solid rgba(197, 168, 128, 0.22);
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* فقاعات المحادثة الداكنة */
+        .chat-bubble-sent {
+            background-color: #0b0b0c;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #f5f5f5;
+            border-radius: 1.35rem;
+            border-bottom-right-radius: 0.35rem;
+        }
+
+        .chat-bubble-received {
+            background-color: #262729;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #f5f5f5;
+            border-radius: 1.35rem;
+            border-bottom-left-radius: 0.35rem;
+        }
+
+        /* حركة الظهور الناعم عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08090D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(197, 168, 128, 0.35);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-champagne/30 selection:text-offwhite">
+
+    <!-- جزيئات ذهبية خفيفة في الخلفية -->
+    <canvas id="goldDustCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- شريط تنقل سفلي عائم للتنقل السريع بين الشابترات -->
+    <nav aria-label="Chapter Navigation" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-full bg-[#08090D]/90 border border-champagne/30 backdrop-blur-md shadow-2xl flex items-center gap-2 sm:gap-4" dir="ltr">
+        <a href="#hero" class="nav-dot text-[10px] sm:text-xs font-serifEn tracking-[0.2em] text-champagne bg-champagne/10 transition-colors px-2.5 py-1 rounded-full">00</a>
+        <span class="text-champagne/30 text-xs">·</span>
+        <a href="#chapter-01" class="nav-dot text-[10px] sm:text-xs font-serifEn tracking-[0.2em] text-mutedtext hover:text-champagne transition-colors px-2.5 py-1 rounded-full">01</a>
+        <a href="#chapter-02" class="nav-dot text-[10px] sm:text-xs font-serifEn tracking-[0.2em] text-mutedtext hover:text-champagne transition-colors px-2.5 py-1 rounded-full">02</a>
+        <a href="#chapter-03" class="nav-dot text-[10px] sm:text-xs font-serifEn tracking-[0.2em] text-mutedtext hover:text-champagne transition-colors px-2.5 py-1 rounded-full">03</a>
+        <a href="#chapter-04" class="nav-dot text-[10px] sm:text-xs font-serifEn tracking-[0.2em] text-mutedtext hover:text-champagne transition-colors px-2.5 py-1 rounded-full">04</a>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION (التصميم الأولي + التاريخ 8 رجب)
+    =========================================== -->
+    <header id="hero" dir="ltr" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-16 text-center">
+        
+        <div class="max-w-3xl w-full flex flex-col items-center reveal visible">
+            <!-- العنوان العلوي الذهبي -->
+            <p class="font-serifEn text-champagne text-xs sm:text-sm tracking-[0.38em] uppercase mb-6">
+                PRIVATE EDITION &nbsp;·&nbsp; 001
+            </p>
+
+            <!-- الخط الذهبي الفاصل -->
+            <div class="gold-divider w-36 sm:w-48 mb-10"></div>
+
+            <!-- الاسم الرئيسي -->
+            <h1 class="font-serifEn text-offwhite text-5xl sm:text-7xl md:text-8xl font-normal tracking-[0.24em] uppercase mb-5 drop-shadow-[0_4px_24px_rgba(255,255,255,0.08)]">
+                RAWABI
+            </h1>
+
+            <!-- العبارة التعريفية -->
+            <p class="font-sansEn text-offwhite/90 text-sm sm:text-lg tracking-[0.26em] uppercase mb-4">
+                .ONE OF A KIND. ONE OF ONE
+            </p>
+
+            <!-- التاريخ: شهر رجب يوم ثمانية -->
+            <p class="font-serifEn text-champagnelight text-xs sm:text-sm tracking-[0.28em] uppercase mb-12 flex items-center justify-center gap-3">
+                <span>8 RAJAB</span>
+                <span class="text-champagne/50">·</span>
+                <span class="font-sansAr tracking-normal text-sm sm:text-base">٨ رجب</span>
+            </p>
+
+            <!-- زر الدخول للتجربة -->
+            <a href="#chapter-01" class="luxury-box rounded-sm px-9 py-4 sm:px-12 sm:py-4 font-serifEn text-offwhite text-xs sm:text-sm tracking-[0.28em] uppercase inline-flex items-center gap-3 mb-12 cursor-pointer group">
+                <span>ENTER EXPERIENCE</span>
+                <span class="text-champagne transition-transform duration-300 group-hover:translate-y-1">↓</span>
+            </a>
+
+            <!-- الألقاب الأربعة التفاعلية -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-2xl">
+                <button type="button" onclick="selectNickname(this, 'ربروبي.. الاسم اللي يبتسم له القلب دايم 🤍')" class="luxury-box rounded-sm py-3.5 px-4 font-serifEn text-offwhite/90 text-xs sm:text-sm tracking-[0.22em] uppercase cursor-pointer">
+                    RABROBI
+                </button>
+                <button type="button" onclick="selectNickname(this, 'روبي.. نادرة وما تشبهين أحد ✨')" class="luxury-box rounded-sm py-3.5 px-4 font-serifEn text-offwhite/90 text-xs sm:text-sm tracking-[0.22em] uppercase cursor-pointer">
+                    RUBY
+                </button>
+                <button type="button" onclick="selectNickname(this, 'روبتي.. أجمل تفاصيل أيامي 🌙')" class="luxury-box rounded-sm py-3.5 px-4 font-serifEn text-offwhite/90 text-xs sm:text-sm tracking-[0.22em] uppercase cursor-pointer">
+                    ROBTI
+                </button>
+                <button type="button" onclick="selectNickname(this, 'رورو.. كل عام وأنتِ بخير وفرح 🕊️')" class="luxury-box rounded-sm py-3.5 px-4 font-serifEn text-offwhite/90 text-xs sm:text-sm tracking-[0.22em] uppercase cursor-pointer">
+                    RORO
+                </button>
+            </div>
+
+            <!-- رسالة لطيفة تظهر عند الضغط على أي لقب -->
+            <div id="nicknameNote" dir="rtl" class="mt-6 min-h-[28px] font-sansAr text-champagnelight/90 text-sm sm:text-base transition-opacity duration-500 opacity-0"></div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- ==========================================
+             CHAPTER 01 · A NEW CHAPTER (تهنئة العام الجديد)
+        =========================================== -->
+        <section id="chapter-01" class="min-h-screen flex flex-col items-center justify-center px-6 py-24 text-center">
+            <div class="max-w-2xl w-full flex flex-col items-center reveal">
+                
+                <p dir="ltr" class="font-serifEn text-champagne text-xs sm:text-sm tracking-[0.34em] uppercase mb-5">
+                    CHAPTER 01 &nbsp;·&nbsp; A NEW CHAPTER
+                </p>
+
+                <div class="gold-divider w-32 sm:w-40 mb-10"></div>
+
+                <h2 class="font-serifAr text-offwhite text-4xl sm:text-5xl md:text-6xl font-bold mb-10 leading-tight">
+                    عام جديد يشبهك.
+                </h2>
+
+                <div class="space-y-6 font-sansAr text-offwhite/90 text-lg sm:text-xl md:text-2xl font-light leading-relaxed sm:leading-loose">
+                    <p>
+                        اليوم ما هو مجرد بداية سنة جديدة في حياتك، هو بداية صفحة مليانة نور وتفاصيل حلوة تشبه قلبك.
+                    </p>
+                    <p>
+                        كل عام وأنتِ بخير يروابي، عسى عامك الجديد يكون أجمل مما تتمنين، وتتحقق فيه كل دعواتك وأحلامك.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 02 · THE SOUL (شخصيتها وطيبة قلبها)
+        =========================================== -->
+        <section id="chapter-02" class="min-h-screen flex flex-col items-center justify-center px-6 py-24 text-center">
+            <div class="max-w-2xl w-full flex flex-col items-center reveal">
+                
+                <p dir="ltr" class="font-serifEn text-champagne text-xs sm:text-sm tracking-[0.34em] uppercase mb-5">
+                    CHAPTER 02 &nbsp;·&nbsp; THE SOUL
+                </p>
+
+                <div class="gold-divider w-32 sm:w-40 mb-10"></div>
+
+                <h2 class="font-serifAr text-offwhite text-4xl sm:text-5xl md:text-6xl font-bold mb-10 leading-tight">
+                    أجمل أقداري.
+                </h2>
+
+                <div class="space-y-6 font-sansAr text-offwhite/90 text-lg sm:text-xl md:text-2xl font-light leading-relaxed sm:leading-loose">
+                    <p>
+                        بعض الأشخاص وجودهم في الحياة نعمة حقيقية، وأنتِ يا روابي من أجمل أقداري وأفضل ما صار لي.
+                    </p>
+                    <p>
+                        طيبة قلبك، عفويتك، وروحك اللي تزرع الفرح في كل مكان تمرّين فيه، كلها أشياء تخليك نادرة وما تشبهين أحد. الله يديم هالجمال فيك، ويديمك لي.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 03 · THE MEMORIES (الذكريات والصور)
+        =========================================== -->
+        <section id="chapter-03" class="min-h-screen flex flex-col items-center justify-center px-5 sm:px-6 py-24">
+            <div class="max-w-3xl w-full flex flex-col items-center">
+                
+                <!-- ترويسة الشابتر الثالث -->
+                <div class="text-center flex flex-col items-center mb-14 reveal">
+                    <p dir="ltr" class="font-serifEn text-champagne text-xs sm:text-sm tracking-[0.34em] uppercase mb-5">
+                        CHAPTER 03 &nbsp;·&nbsp; THE MEMORIES
+                    </p>
+
+                    <div class="gold-divider w-32 sm:w-40 mb-10"></div>
+
+                    <h2 class="font-serifAr text-offwhite text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+                        ذكريات ما تُنسى.
+                    </h2>
+                </div>
+
+                <!-- قائمة بطاقات الذكريات -->
+                <div class="w-full space-y-12">
+
+                    <!-- الذكرى الأولى -->
+                    <article class="memory-card rounded-2xl p-5 sm:p-8 reveal">
+                        <div class="flex items-center justify-between mb-5" dir="ltr">
+                            <span class="font-serifEn text-champagne text-xs tracking-[0.25em] uppercase">MEMORY · 01</span>
+                            <span class="h-[1px] flex-1 bg-champagne/25 mx-4"></span>
+                            <label class="text-[11px] font-sansAr text-mutedtext hover:text-champagne cursor-pointer transition-colors" title="استبدال بالصورة من جهازك">
+                                <span>استبدال صورة</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="replaceMemoryPhoto(event, 'mem1Visual', 'mem1UploadedImg')">
+                            </label>
+                        </div>
+
+                        <!-- عرض لقطة الذكرى الأولى بوضوح تام -->
+                        <div id="mem1Container" onclick="openMemoryLightbox('mem1Container')" class="chat-replica-frame p-5 sm:p-7 mb-6 cursor-zoom-in group">
+                            <img id="mem1UploadedImg" src="" alt="الذكرى الأولى" class="hidden w-full h-auto rounded-lg mx-auto">
+                            
+                            <div id="mem1Visual" class="flex flex-col items-start space-y-2.5 max-w-md mr-auto w-full font-sansAr" dir="rtl">
+                                <div class="chat-bubble-sent px-4 py-2.5 text-sm sm:text-base shadow-md">
+                                    انا عارف انها خرا
+                                </div>
+                                <div class="chat-bubble-sent px-4 py-3 text-sm sm:text-base shadow-md leading-relaxed">
+                                    <div>بس خلاص ذا الموجود</div>
+                                    <div class="line-through text-white/85 text-xs sm:text-sm tracking-tighter overflow-hidden">ههههههههههههههههههههههههههههههه</div>
+                                </div>
+                                <!-- الفويس نوت 0:02 -->
+                                <div class="chat-bubble-sent px-4 py-3 shadow-md flex items-center gap-3 w-64 sm:w-72" dir="ltr">
+                                    <svg class="w-4 h-4 text-white fill-current shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    <div class="flex items-center gap-[3px] flex-1 justify-center h-6">
+                                        <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                        <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                        <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                        <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                        <span class="w-1 h-3 rounded-full bg-white"></span>
+                                        <span class="w-1 h-5 rounded-full bg-white"></span>
+                                        <span class="w-1 h-6 rounded-full bg-white"></span>
+                                        <span class="w-1 h-3.5 rounded-full bg-white"></span>
+                                        <span class="w-1 h-1.5 rounded-full bg-white/80"></span>
+                                        <span class="w-1 h-3 rounded-full bg-white"></span>
+                                        <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                        <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                        <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                    </div>
+                                    <span class="text-xs text-white/90 font-mono">0:02</span>
+                                </div>
+                                <div class="chat-bubble-sent px-4 py-3 text-sm sm:text-base shadow-md leading-relaxed">
+                                    <div>والله وانا معرق سويتها وقسم بالله</div>
+                                    <div class="line-through text-white/85 text-xs sm:text-sm tracking-tighter overflow-hidden">ههههههههههههههههههههههههههههههه</div>
+                                </div>
+                            </div>
+                            <span class="absolute bottom-2.5 left-3 text-[11px] font-sansAr text-champagne/80 opacity-80 group-hover:opacity-100">تكبير ⤢</span>
+                        </div>
+
+                        <p class="font-sansAr text-offwhite/95 text-base sm:text-xl leading-relaxed text-right">
+                            تذكرين اول مرا قلت لك احبك فيها وكيف كنت متوتر وخايف وبعدها اكتشفت انها افضل شي سويته ههههههههههههههههه
+                        </p>
+                    </article>
+
+                    <!-- الذكرى الثانية (صورتين صوتية 0:02) -->
+                    <article class="memory-card rounded-2xl p-5 sm:p-8 reveal">
+                        <div class="flex items-center justify-between mb-5" dir="ltr">
+                            <span class="font-serifEn text-champagne text-xs tracking-[0.25em] uppercase">MEMORY · 02</span>
+                            <span class="h-[1px] flex-1 bg-champagne/25 mx-4"></span>
+                            <label class="text-[11px] font-sansAr text-mutedtext hover:text-champagne cursor-pointer transition-colors" title="استبدال بالصورة من جهازك">
+                                <span>استبدال صورة</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="replaceMemoryPhoto(event, 'mem2Visual', 'mem2UploadedImg')">
+                            </label>
+                        </div>
+
+                        <!-- عرض الصورتين الصوتيتين 0:02 بوضوح تام -->
+                        <div id="mem2Container" onclick="openMemoryLightbox('mem2Container')" class="chat-replica-frame p-5 sm:p-7 mb-6 cursor-zoom-in group">
+                            <img id="mem2UploadedImg" src="" alt="الذكرى الثانية" class="hidden w-full h-auto rounded-lg mx-auto">
+
+                            <div id="mem2Visual" class="space-y-4 max-w-md mx-auto w-full" dir="ltr">
+                                <!-- الفويس نوت الأول 0:02 -->
+                                <div class="flex items-end gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+                                        <svg class="w-5 h-5 text-zinc-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                                    </div>
+                                    <div class="chat-bubble-received px-4 py-3.5 shadow-md flex items-center gap-3 flex-1">
+                                        <svg class="w-4 h-4 text-white fill-current shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <div class="flex items-center gap-[3px] flex-1 justify-center h-6">
+                                            <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                            <span class="w-1 h-3 rounded-full bg-white"></span>
+                                            <span class="w-1 h-4.5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-1.5 rounded-full bg-white/80"></span>
+                                            <span class="w-1 h-3.5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-6 rounded-full bg-white"></span>
+                                            <span class="w-1 h-4 rounded-full bg-white"></span>
+                                            <span class="w-1 h-3 rounded-full bg-white"></span>
+                                            <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                            <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                            <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                            <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                        </div>
+                                        <span class="text-xs text-white/90 font-mono">0:02</span>
+                                    </div>
+                                </div>
+
+                                <!-- الفويس نوت الثاني 0:02 -->
+                                <div class="flex items-end gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+                                        <svg class="w-5 h-5 text-zinc-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                                    </div>
+                                    <div class="chat-bubble-received px-4 py-3.5 shadow-md flex items-center gap-3 flex-1">
+                                        <svg class="w-4 h-4 text-white fill-current shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <div class="flex items-center gap-[3px] flex-1 justify-center h-6">
+                                            <span class="w-1 h-1.5 rounded-full bg-white/80"></span>
+                                            <span class="w-1 h-3.5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-2.5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                            <span class="w-1 h-4.5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-3.5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-3.5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-2 rounded-full bg-white/90"></span>
+                                            <span class="w-1 h-2.5 rounded-full bg-white"></span>
+                                            <span class="w-1 h-6 rounded-full bg-white"></span>
+                                            <span class="w-1 h-1.5 rounded-full bg-white/80"></span>
+                                            <span class="w-1 h-1 rounded-full bg-white/80"></span>
+                                        </div>
+                                        <span class="text-xs text-white/90 font-mono">0:02</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="absolute bottom-2.5 left-3 text-[11px] font-sansAr text-champagne/80 opacity-80 group-hover:opacity-100">تكبير ⤢</span>
+                        </div>
+
+                        <p class="font-sansAr text-offwhite/95 text-base sm:text-xl leading-relaxed text-right">
+                            الصورتين ذي قول ومستحيل انسى نبرة صوتك يوم تقولين احبك وكيف صوتك يرد روحي ويدخل قلبي 
+                            <span class="block mt-2 text-champagnelight font-semibold">والله اني احبك</span>
+                        </p>
+                    </article>
+
+                    <!-- الذكرى الثالثة -->
+                    <article class="memory-card rounded-2xl p-5 sm:p-8 reveal">
+                        <div class="flex items-center justify-between mb-5" dir="ltr">
+                            <span class="font-serifEn text-champagne text-xs tracking-[0.25em] uppercase">MEMORY · 03</span>
+                            <span class="h-[1px] flex-1 bg-champagne/25 mx-4"></span>
+                            <label class="text-[11px] font-sansAr text-mutedtext hover:text-champagne cursor-pointer transition-colors" title="استبدال بالصورة من جهازك">
+                                <span>استبدال صورة</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="replaceMemoryPhoto(event, 'mem3Visual', 'mem3UploadedImg')">
+                            </label>
+                        </div>
+
+                        <!-- عرض لقطة الذكرى الثالثة بوضوح تام -->
+                        <div id="mem3Container" onclick="openMemoryLightbox('mem3Container')" class="chat-replica-frame p-5 sm:p-7 mb-6 cursor-zoom-in group">
+                            <img id="mem3UploadedImg" src="" alt="الذكرى الثالثة" class="hidden w-full h-auto rounded-lg mx-auto">
+
+                            <div id="mem3Visual" class="flex items-end gap-2.5 max-w-md mx-auto w-full font-sansAr" dir="ltr">
+                                <div class="w-8 h-8 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <svg class="w-5 h-5 text-zinc-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                                </div>
+                                <div class="flex flex-col items-start space-y-2 flex-1" dir="rtl">
+                                    <div class="chat-bubble-received px-4 py-3.5 text-sm sm:text-base shadow-md leading-relaxed text-right">
+                                        أحبك ويارب تبقى لي عمر ما انحرم منك ولا من طيبتك وحنانك والله احبك والله يديمك لي وجودك بحياتي رزق أحمد ربي عليه كل يوم والله اني ادعي الله يحفظك لي ويخليلك لي احبك ي اول حب واخره ❤️❤️
+                                    </div>
+                                    <div class="chat-bubble-received px-4 py-2 text-sm sm:text-base shadow-md">
+                                        اهخ
+                                    </div>
+                                    <div class="chat-bubble-received px-4 py-2 text-sm sm:text-base shadow-md">
+                                        <span class="line-through text-white/85 text-xs sm:text-sm">هههههههههههههههههه</span> واخيرااا
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="absolute bottom-2.5 left-3 text-[11px] font-sansAr text-champagne/80 opacity-80 group-hover:opacity-100">تكبير ⤢</span>
+                        </div>
+
+                        <p class="font-sansAr text-offwhite/95 text-base sm:text-xl leading-relaxed text-right">
+                            مستحيل انسى اول مرا عبرتي لي فيها وكيف كانت فرحتي وقتها وكيف كلامك اجمل شي شافته عيني
+                            <span class="block mt-2 text-champagnelight font-semibold">احبك</span>
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CHAPTER 04 · FOREVER (الرسالة الطويلة)
+        =========================================== -->
+        <section id="chapter-04" class="min-h-screen flex flex-col items-center justify-center px-6 py-24 text-center">
+            <div class="max-w-2xl w-full flex flex-col items-center reveal">
+                
+                <p dir="ltr" class="font-serifEn text-champagne text-xs sm:text-sm tracking-[0.34em] uppercase mb-5">
+                    CHAPTER 04 &nbsp;·&nbsp; FOREVER
+                </p>
+
+                <div class="gold-divider w-32 sm:w-40 mb-10"></div>
+
+                <h2 class="font-serifAr text-offwhite text-4xl sm:text-5xl md:text-6xl font-bold mb-12 leading-tight">
+                    رسالة من القلب.
+                </h2>
+
+                <div class="memory-card rounded-2xl p-7 sm:p-11 text-right space-y-6 font-sansAr text-offwhite/90 text-base sm:text-xl font-light leading-relaxed sm:leading-loose">
+                    <p>
+                        روابي، مهما حاولت أرتب الكلام أو أختصر اللي بقلبي، يبقى الشعور أكبر من أي سطر ينكتب. من اللحظة اللي دخلتي فيها حياتي، تغيرت أشياء كثيرة للأجمل؛ صار للضحكة طعم ثاني، وللتفاصيل الصغيرة معنى، وللأيام الصعبة شخص يهوّنها بس بكلمة أو نبرة صوت.
+                    </p>
+                    <p>
+                        أحب فيك صدقك، وحنيتك اللي تبان حتى في أبسط مواقفك، ووجودك اللي يعطي أمان وراحة كأن الدنيا كلها بخير ما دامك موجودة. حتى اللحظات اللي كنت أتوتر فيها أو أخاف من خطوة، صارت اليوم من أحب الذكريات وأصدقها لأنها قادتني لك.
+                    </p>
+                    <p>
+                        في يوم ميلادك، أتمنى لك سنة ما يشبهها إلا الفرح، سنة تتحقق فيها كل أمانيك خطوة ورا خطوة، وتكون أيامك خفيفة، مليانة راحة بال ونجاحات ترفع راسك وتفرح قلبك. وأتمنى دايم أكون قريب منك، أفرح لفرحك، وأشاركك كل لحظة حلوة تمر عليك.
+                    </p>
+                    <p class="text-champagnelight font-normal pt-2">
+                        كل عام وأنتِ بخير يا روابي، والله يديمك لي عمر وضحكة وما يغيّر علينا إلا للأجمل.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer dir="ltr" class="relative z-10 pt-10 pb-28 px-6 text-center flex flex-col items-center">
+        <div class="gold-divider w-48 sm:w-64 mb-8"></div>
+        
+        <p class="font-serifEn text-champagne/90 text-xs tracking-[0.32em] uppercase mb-3">
+            RAWABI &nbsp;·&nbsp; PRIVATE EDITION 001
+        </p>
+        
+        <p class="font-sansEn text-mutedtext text-xs tracking-[0.22em] uppercase mb-8">
+            .ONE OF A KIND. ONE OF ONE
+        </p>
+
+        <a href="#hero" class="luxury-box rounded-sm px-6 py-2.5 font-serifEn text-offwhite/85 text-xs tracking-[0.25em] uppercase inline-flex items-center gap-2">
+            <span>BACK TO TOP</span>
+            <span class="text-champagne">↑</span>
+        </a>
+    </footer>
+
+    <!-- ==========================================
+         LIGHTBOX MODAL (لتكبير أي ذكرى عند الضغط)
+    =========================================== -->
+    <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8 cursor-zoom-out">
+        <button type="button" onclick="closeLightbox()" aria-label="Close" class="fixed top-5 right-5 z-50 w-11 h-11 rounded-full bg-[#08090D]/80 border border-champagne/40 text-offwhite hover:text-champagne text-2xl flex items-center justify-center">
+            ×
+        </button>
+        <div id="lightboxContent" onclick="event.stopPropagation()" class="max-w-xl w-full cursor-default"></div>
+    </div>
+
+    <script>
+        // 1. تفاعل أزرار الألقاب في الصفحة الرئيسية
+        function selectNickname(btn, message) {
+            try {
+                const allBtns = document.querySelectorAll('#hero button');
+                allBtns.forEach(b => b.classList.remove('active-nick'));
+                btn.classList.add('active-nick');
+
+                const noteEl = document.getElementById('nicknameNote');
+                noteEl.style.opacity = '0';
+                setTimeout(() => {
+                    noteEl.textContent = message;
+                    noteEl.style.opacity = '1';
+                }, 180);
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // 2. إمكانية استبدال أي ذكرى بالصورة من جهازك مباشرة إذا حبيت
+        function replaceMemoryPhoto(event, visualId, imgId) {
+            try {
+                const file = event.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgEl = document.getElementById(imgId);
+                    const visualEl = document.getElementById(visualId);
+                    imgEl.src = e.target.result;
+                    imgEl.classList.remove('hidden');
+                    visualEl.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // 3. تكبير الذكريات (Lightbox)
+        function openMemoryLightbox(containerId) {
+            try {
+                const source = document.getElementById(containerId);
+                const modal = document.getElementById('lightboxModal');
+                const content = document.getElementById('lightboxContent');
+                
+                content.innerHTML = '';
+                const clone = source.cloneNode(true);
+                clone.removeAttribute('id');
+                clone.removeAttribute('onclick');
+                clone.classList.remove('cursor-zoom-in', 'mb-6');
+                clone.classList.add('p-6', 'sm:p-10', 'scale-100', 'shadow-2xl');
+                content.appendChild(clone);
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function closeLightbox() {
+            try {
+                const modal = document.getElementById('lightboxModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // 4. حركة الظهور التدريجي + تمييز الشابتر النشط
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(el => observer.observe(el));
+
+            const sections = ['hero', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04'];
+            const navDots = document.querySelectorAll('.nav-dot');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                let current = 'hero';
+                sections.forEach(id => {
+                    const sec = document.getElementById(id);
+                    if (sec) {
+                        const top = sec.offsetTop - window.innerHeight * 0.4;
+                        if (scrollTop >= top) {
+                            current = id;
+                        }
+                    }
+                });
+
+                navDots.forEach(dot => {
+                    if (dot.getAttribute('href') === '#' + current) {
+                        dot.classList.add('text-champagne', 'bg-champagne/10');
+                        dot.classList.remove('text-mutedtext');
+                    } else {
+                        dot.classList.remove('text-champagne', 'bg-champagne/10');
+                        dot.classList.add('text-mutedtext');
+                    }
+                });
+            }, { passive: true });
+        });
+
+        // 5. جزيئات ذهبية هادئة في الخلفية
+        window.onload = function () {
+            try {
+                const canvas = document.getElementById('goldDustCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                let width, height, particles;
+
+                function resize() {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                }
+
+                function initParticles() {
+                    const count = Math.min(36, Math.floor((width * height) / 36000));
+                    particles = [];
+                    for (let i = 0; i < count; i++) {
+                        particles.push({
+                            x: Math.random() * width,
+                            y: Math.random() * height,
+                            r: Math.random() * 1.4 + 0.4,
+                            vx: (Math.random() - 0.5) * 0.18,
+                            vy: -Math.random() * 0.25 - 0.05,
+                            alpha: Math.random() * 0.5 + 0.15
+                        });
+                    }
+                }
+
+                function animate() {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let p of particles) {
+                        p.x += p.vx;
+                        p.y += p.vy;
+
+                        if (p.y < -10) p.y = height + 10;
+                        if (p.x < -10) p.x = width + 10;
+                        if (p.x > width + 10) p.x = -10;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(197, 168, 128, ${p.alpha})`;
+                        ctx.fill();
+                    }
+                    requestAnimationFrame(animate);
+                }
+
+                resize();
+                initParticles();
+                animate();
+
+                window.addEventListener('resize', () => {
+                    resize();
+                    initParticles();
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        };
+    </script>
+</body>
+</html>
